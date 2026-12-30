@@ -1,21 +1,15 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        unordered_map<string, int> m;
-        vector<string> ans;
-
-        for(int i=0; i<arr.size(); i++){
-            m[arr[i]]++;
+        unordered_map<string, int> freq;
+        for (const string& s : arr) {
+            freq[s]++;
         }
-
-        for(int i=0; i<arr.size(); i++){
-            if(m[arr[i]] == 1){
-                ans.push_back(arr[i]);
+        for (const string& s : arr) {
+            if (freq[s] == 1) {
+                k--;
+                if (k == 0) return s;
             }
-        }
-        
-        if(k <= ans.size()){
-            return ans[k-1];
         }
         return "";
     }
