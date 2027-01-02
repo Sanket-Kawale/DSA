@@ -1,17 +1,16 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
+        if(t.length() > s.length())     return "";
         int n = s.length();
-
-        if(t.length() > n)      return "";
-
-        unordered_map<char, int> mp;
-        int i=0, j=0, start_i = 0, minWin = INT_MAX;
+        int i=0, j=0, start_i = 0;
         int reqCnt = t.length();
+        int minWin = INT_MAX;
+        unordered_map<char, int> mp;
 
         for(auto &ch : t){
             mp[ch]++;
-        } 
+        }
 
         while(j < n){
             char ch = s[j];
@@ -27,7 +26,6 @@ public:
                     start_i = i;
                 }
                 mp[s[i]]++;
-
                 if(mp[s[i]] > 0){
                     reqCnt++;
                 }
@@ -35,6 +33,6 @@ public:
             }
             j++;
         }
-        return (minWin==INT_MAX) ? "":s.substr(start_i, minWin);
+        return (minWin==INT_MAX)?"":s.substr(start_i, minWin);
     }
 };
