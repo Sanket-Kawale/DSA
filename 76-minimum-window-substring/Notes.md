@@ -1,1 +1,1 @@
-<h2>minimum-window-substring Notes</h2><hr>[ Time taken: 22m 52s ]
+<h2>minimum-window-substring Notes</h2><hr>[ Time taken: 3m 43s ]
